@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Scan - PhishGuard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        .info {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .error {
+            color: #b71c1c;
+            margin-bottom: 12px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 18px;
+            background: #ddd;
+            color: #222;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Scan</h1>
+
+    <div class="info">
+        <p><strong>ID:</strong> {{ scan.id }}</p>
+        <p><strong>Type:</strong> {{ scan.scan_type }}</p>
+        <p><strong>Input:</strong> {{ scan.input_data }}</p>
+        <p><strong>Phishing Score:</strong> {{ scan.score }}%</p>
+    </div>
+
+    <form method="POST">
+
+        <label for="status">Status:</label>
+
+        <select name="status" id="status" required>
+
+            <option value="Safe"
+                {% if scan.status == "Safe" %}selected{% endif %}>
+                Safe
+            </option>
+
+            <option value="Suspicious"
+                {% if scan.status == "Suspicious" %}selected{% endif %}>
+                Suspicious
+            </option>
+
+            <option value="High Risk"
+                {% if scan.status == "High Risk" %}selected{% endif %}>
+                High Risk
+            </option>
+
+        </select>
+
+
+        <label for="reasons">Reasons:</label>
+
+        <textarea
+            name="reasons"
+            id="reasons"
+            rows="6"
+            maxlength="2000"
+            placeholder="Enter reasons..."
+        >{{ scan.reasons }}</textarea>
+
+
+        <button type="submit">
+            Update Scan
+        </button>
+
+    </form>
+
+    <a href="/history" class="back">
+        ← Cancel
+    </a>
+
+</div>
+
+</body>
+</html>

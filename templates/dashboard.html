@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PhishGuard Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 35px;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .section-title {
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            background: #222;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .btn:hover {
+            background: #444;
+        }
+
+        @media (max-width: 700px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛡️ PhishGuard Dashboard</h1>
+
+    <p class="subtitle">
+        Phishing Detection System Overview
+    </p>
+
+    {% if error %}
+    <p role="alert" style="text-align:center;color:#b00020;">{{ error }}</p>
+        {% if database_error %}
+        <p style="text-align:center;"><a href="/database-settings">Open database settings</a></p>
+        {% endif %}
+    {% endif %}
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>{{ total_scans }}</h2>
+            <p>Total Scans</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ safe_scans }}</h2>
+            <p>Safe Scans</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ suspicious_scans }}</h2>
+            <p>Suspicious Scans</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ high_risk_scans }}</h2>
+            <p>High Risk Scans</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ website_scans }}</h2>
+            <p>Website Scans</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ email_scans }}</h2>
+            <p>Email Scans</p>
+        </div>
+
+    </div>
+
+    <div class="buttons">
+        <a href="/" class="btn">← Home</a>
+        <a href="/history" class="btn">📋 Scan History</a>
+        <a href="/database-settings" class="btn">⚙️ Database Settings</a>
+    </div>
+
+</div>
+
+</body>
+</html>

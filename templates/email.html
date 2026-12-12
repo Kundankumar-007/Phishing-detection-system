@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard - Email Scanner</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 15px;
+            margin-top: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #222;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .score {
+            font-size: 45px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .bar {
+            width: 100%;
+            height: 24px;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            width: {{ score if score is not none else 0 }}%;
+            background:
+                {% if score is not none and score >= 70 %}
+                    #e53935
+                {% elif score is not none and score >= 40 %}
+                    #f9a825
+                {% else %}
+                    #43a047
+                {% endif %};
+        }
+
+        .status {
+            font-size: 21px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .safe {
+            color: #2e7d32;
+        }
+
+        .warning {
+            color: #ef6c00;
+        }
+
+        .danger {
+            color: #c62828;
+        }
+
+        .reasons {
+            text-align: left;
+            margin-top: 25px;
+        }
+
+        .reasons li {
+            margin-bottom: 10px;
+        }
+
+        .error {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border: 1px solid #ef9a9a;
+            border-radius: 8px;
+            background: #ffebee;
+            color: #b71c1c;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📧 PhishGuard</h1>
+
+    <p class="subtitle">
+        Email Phishing Detection System
+    </p>
+
+    <form method="POST">
+
+        <label>Paste Email Content</label>
+
+        <textarea
+            name="email_text"
+            placeholder="Paste the email message here..."
+            minlength="10"
+            maxlength="10000"
+            required
+        >{{ email_text }}</textarea>
+
+        {% if error %}
+        <div class="error" role="alert">
+            {{ error }}
+            {% if database_error %}
+            <a href="/database-settings">Open database settings</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <button type="submit">
+            🔍 Analyze Email
+        </button>
+
+    </form>
+
+
+    {% if score is not none %}
+
+    <div class="result">
+
+        <h2>Email Security Analysis Result</h2>
+
+        <div class="score">
+            {{ score }}%
+        </div>
+
+        <div class="bar">
+            <div class="progress"></div>
+        </div>
+
+
+        {% if score >= 70 %}
+
+            <div class="status danger">
+                🔴 High Risk - Phishing Email
+            </div>
+
+        {% elif score >= 40 %}
+
+            <div class="status warning">
+                🟠 Warning - Suspicious Email
+            </div>
+
+        {% else %}
+
+            <div class="status safe">
+                🟢 Email Appears Safe
+            </div>
+
+        {% endif %}
+
+
+        {% if reasons %}
+
+        <div class="reasons">
+
+            <h3>🔍 Detection Reasons</h3>
+
+            <ul>
+                {% for reason in reasons %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

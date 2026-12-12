@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PhishGuard Database Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 { text-align: center; }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button, .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #222;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+        }
+        .success { background: #dff3e5; color: #176b35; }
+        .error { background: #fde5e5; color: #a01818; }
+        .hint { color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Database Settings</h1>
+
+    {% if success %}
+    <div class="message success" role="status">{{ success }}</div>
+    {% endif %}
+    {% if error %}
+    <div class="message error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <label for="host">Host</label>
+        <input id="host" name="host" value="{{ settings.host }}" maxlength="255" required>
+
+        <label for="port">Port</label>
+        <input id="port" name="port" type="number" min="1" max="65535" value="{{ settings.port }}" required>
+
+        <label for="user">Username</label>
+        <input id="user" name="user" value="{{ settings.user }}" maxlength="255" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password"
+               placeholder="{% if settings.password %}Leave blank to keep saved password{% else %}Enter database password{% endif %}">
+        <p class="hint">The password is never shown on this page.</p>
+
+        <label for="database">Database name</label>
+        <input id="database" name="database" value="{{ settings.database }}" maxlength="255" required>
+
+        <button type="submit">Save and Test Connection</button>
+    </form>
+
+    <a class="back" href="/dashboard">← Dashboard</a>
+</div>
+</body>
+</html>
